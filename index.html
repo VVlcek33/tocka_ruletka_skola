@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kolo Štěstí</title>
+    <!-- Použití moderního fontu Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Kdo bude dneska zkoušený?</h1>
+            <p>Přidej jména a roztoč kolo!</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Vizuální část kola -->
+            <section class="wheel-section">
+                <div class="wheel-container">
+                    <div class="pointer"></div>
+                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                </div>
+                <button id="spinBtn" class="spin-btn">Roztočit</button>
+            </section>
+
+            <!-- Pravý panel pro zadávání jmen -->
+            <aside class="sidebar">
+                <div class="glass-panel">
+                    <h2>Účastníci</h2>
+                    <form id="addNameForm" class="add-form">
+                        <input type="text" id="nameInput" placeholder="Zadej jméno..." required autocomplete="off">
+                        <button type="submit" class="add-btn">Přidat</button>
+                    </form>
+                    <ul id="namesList" class="names-list">
+                        <!-- Zde se JS kódem vygenerují jednotlivá jména -->
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modální okno po roztočení s výsledkem -->
+    <div id="winnerModal" class="modal hidden">
+        <div class="modal-content glass-panel-modal">
+            <h2 class="winner-title">Vítěz!</h2>
+            <p id="winnerText" class="winner-name">Jméno</p>
+            <button id="closeModalBtn" class="close-btn">Zavřít</button>
+        </div>
+    </div>
+
+    <!-- Knihovna pro konfety WOW efekt -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
